@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Поле чудес</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .container { width: 600px; margin: 20px auto; display: flex; justify-content: center; gap: 5px; }
+    .letter {
+      background: black;
+      border: 1px solid #dee2e6;
+      height: 100px;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: transparent;
+    }
+    .letter.open { background: white; color: black; }
+
+    .alphabet {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 8px;
+      width: 600px;
+      margin: 20px auto;
+    }
+    .alphabet span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #ffc107;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .alphabet span.used {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .yakubovich {
+      background-image: url(1.png);
+      background-size: 100% 100%;
+      width: 400px; height: 400px;
+      position: absolute; left: 0; top: 400px;
+    }
+
+    /* Победа */
+    .win {
+      font-size: 4rem;
+      color: green;
+      margin-top: 50px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Вопрос -->
+  <div class="container bg-warning">
+    Этот струнный инструмент используют во многих стилях и направлениях музыки. 
+    Значительный вклад в музыкальную индустрию этот инструмент внес к середине 20 века.
+  </div>
+
+  <!-- Слово -->
+  <div class="container bg-light word">
+    <div class="letter" data-letter="Г">Г</div>
+    <div class="letter" data-letter="И">И</div>
+    <div class="letter" data-letter="Т">Т</div>
+    <div class="letter" data-letter="А">А</div>
+    <div class="letter" data-letter="Р">Р</div>
+    <div class="letter" data-letter="А">А</div>
+  </div>
+
+  <!-- Алфавит -->
+  <div class="alphabet">
+    <span>А</span><span>Б</span><span>В</span><span>Г</span><span>Д</span>
+    <span>Е</span><span>Ё</span><span>Ж</span><span>З</span><span>И</span><span>Й</span>
+    <span>К</span><span>Л</span><span>М</span><span>Н</span><span>О</span>
+    <span>П</span><span>Р</span><span>С</span><span>Т</span><span>У</span>
+    <span>Ф</span><span>Х</span>
+  </div>
+
+  <div class="yakubovich"></div>
+
+  <div class="win">ПОБЕДА!</div>
+
+  <script>
+    const letters = document.querySelectorAll('.letter');
+    const alphabet = document.querySelector('.alphabet');
+    const winText = document.querySelector('.win');
+
+    document.querySelectorAll('.alphabet span').forEach(span => {
+      span.addEventListener('click', () => {
+        if (span.classList.contains('used')) return;
+        span.classList.add('used');
+
+        let found = false;
+        letters.forEach(l => {
+          if (l.dataset.letter === span.textContent) {
+            l.classList.add('open');
+            found = true;
+          }
+        });
+
+        if (!found) {
+          alert('Неверно!');
+        } else {
+          // Проверка: все ли буквы открыты
+          const allOpen = Array.from(letters).every(l => l.classList.contains('open'));
+          if (allOpen) {
+            alphabet.style.display = 'none';   // Убираем алфавит
+            winText.style.display = 'block';   // Показываем "ПОБЕДА!"
+            setTimeout(() => {
+              alert("Якобович: ПОБЕДА!");
+            }, 500);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
